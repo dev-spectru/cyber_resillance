@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Resilience</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      background:#070b1cf2;
+      padding:18px 7%;
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:bold;
+      color:#6c63ff;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:28px;
+      list-style:none;
+      align-items:center;
+    }
+
+    .nav-links li a{
+      text-decoration:none;
+      color:#d1d5db;
+      transition:0.3s;
+      font-size:15px;
+    }
+
+    .nav-links li a:hover{
+      color:white;
+    }
+
+    .dropdown{
+      position:relative;
+    }
+
+    .dropdown-content{
+      display:none;
+      position:absolute;
+      top:30px;
+      background:#10172d;
+      min-width:200px;
+      border-radius:12px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .dropdown-content a{
+      display:block;
+      padding:10px;
+    }
+
+    .dropdown:hover .dropdown-content{
+      display:block;
+    }
+
+    .buttons{
+      display:flex;
+      gap:12px;
+    }
+
+    .login-btn,
+    .signup-btn{
+      padding:11px 22px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+      text-decoration:none;
+    }
+
+    .login-btn{
+      border:1px solid #6c63ff;
+      color:white;
+    }
+
+    .signup-btn{
+      background:#6c63ff;
+      color:white;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:120px 7% 60px;
+      background:radial-gradient(circle at center, rgba(108,99,255,0.2), transparent 60%);
+    }
+
+    .hero h1{
+      font-size:70px;
+      line-height:1.2;
+      margin-bottom:25px;
+    }
+
+    .hero span{
+      color:#6c63ff;
+    }
+
+    .hero p{
+      color:#b7bcc7;
+      max-width:850px;
+      margin:auto;
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    .hero-buttons{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .hero-buttons a{
+      padding:16px 32px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .primary-btn{
+      background:#6c63ff;
+      color:white;
+    }
+
+    .secondary-btn{
+      border:1px solid rgba(255,255,255,0.2);
+      color:white;
+    }
+
+    section{
+      padding:100px 7%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:48px;
+      margin-top:15px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#0c1328;
+      padding:35px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:#6c63ff;
+    }
+
+    .card h3{
+      margin:20px 0;
+      font-size:28px;
+    }
+
+    .card p{
+      color:#b7bcc7;
+      line-height:1.8;
+    }
+
+    .about,
+    .reports,
+    .contact,
+    .login-page,
+    .signup-page{
+      background:#0a1022;
+    }
+
+    .content-box{
+      max-width:1000px;
+      margin:auto;
+      text-align:center;
+    }
+
+    .content-box p{
+      color:#c1c5cf;
+      line-height:1.9;
+      margin-top:25px;
+      font-size:18px;
+    }
+
+    form{
+      max-width:500px;
+      margin:40px auto 0;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    input{
+      padding:16px;
+      border:none;
+      border-radius:12px;
+      background:#10172d;
+      color:white;
+    }
+
+    button{
+      padding:16px;
+      border:none;
+      border-radius:12px;
+      background:#6c63ff;
+      color:white;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:bold;
+    }
+
+    footer{
+      padding:40px 7%;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.1);
+      color:#9ca3af;
+    }
+
+    @media(max-width:900px){
+      nav{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      .section-title h2{
+        font-size:35px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Cyber Resilience</div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+
+        <li class="dropdown">
+          <a href="#services">Services ▾</a>
+
+          <div class="dropdown-content">
+            <a href="#services">Threat Detection</a>
+            <a href="#services">Incident Response</a>
+            <a href="#services">Cloud Security</a>
+            <a href="#services">Security Training</a>
+          </div>
+        </li>
+
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#reports">Reports</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="buttons">
+        <a href="#login" class="login-btn">Login</a>
+        <a href="#signup" class="signup-btn">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <h1>Building Modern <span>Cyber Resilience</span> Against Digital Threats</h1>
+
+      <p>
+        Protect organizations from phishing attacks, ransomware, malware, and data breaches using intelligent cybersecurity awareness, monitoring systems, and advanced threat detection technologies.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#services" class="primary-btn">Explore Services</a>
+        <a href="#contact" class="secondary-btn">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-title">
+      <p>Professional Cybersecurity Services</p>
+      <h2>Our Security Solutions</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Threat Intelligence</h3>
+        <p>Identify suspicious activities and protect systems from cyber attacks before they damage organizational networks.</p>
+      </div>
+
+      <div class="card">
+        <h3>Phishing Awareness</h3>
+        <p>Interactive employee training and phishing simulations to improve cybersecurity awareness.</p>
+      </div>
+
+      <div class="card">
+        <h3>Cloud Security</h3>
+        <p>Secure cloud infrastructure with encryption, access control, and continuous monitoring systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="solutions">
+    <div class="content-box">
+      <div class="section-title">
+        <p>Advanced Protection</p>
+        <h2>Modern Security Solutions</h2>
+      </div>
+
+      <p>
+        Cyber resilience combines cybersecurity protection, disaster recovery, risk management, and business continuity planning. Organizations use resilient systems to recover quickly from cyber incidents and minimize operational damage.
+      </p>
+    </div>
+  </section>
+
+  <section id="reports">
+    <div class="section-title">
+      <p>Security Monitoring</p>
+      <h2>Reports & Analytics</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Threat Reports</h3>
+        <p>Generate detailed reports about phishing attempts, malware detection, and suspicious login activities.</p>
+      </div>
+
+      <div class="card">
+        <h3>Security Analytics</h3>
+        <p>Monitor organizational security performance through AI-powered cyber analytics dashboards.</p>
+      </div>
+
+      <div class="card">
+        <h3>Compliance Monitoring</h3>
+        <p>Track compliance with cybersecurity policies and industry security standards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="content-box">
+      <div class="section-title">
+        <p>Who We Are</p>
+        <h2>About Cyber Resilience</h2>
+      </div>
+
+      <p>
+        Cyber Resilience is focused on developing secure digital environments for businesses and individuals. Our mission is to improve cyber awareness, reduce human security risks, and provide modern defensive strategies against evolving cyber threats.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="content-box">
+      <div class="section-title">
+        <p>Get In Touch</p>
+        <h2>Contact Us</h2>
+      </div>
+
+      <form>
+        <input type="text" placeholder="Enter Your Name">
+        <input type="email" placeholder="Enter Your Email">
+        <input type="text" placeholder="Your Message">
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="login-page" id="login">
+    <div class="content-box">
+      <div class="section-title">
+        <p>Secure Access</p>
+        <h2>Login Account</h2>
+      </div>
+
+      <form>
+        <input type="email" placeholder="Enter Email">
+        <input type="password" placeholder="Enter Password">
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="signup-page" id="signup">
+    <div class="content-box">
+      <div class="section-title">
+        <p>Create Account</p>
+        <h2>Sign Up</h2>
+      </div>
+
+      <form>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email Address">
+        <input type="password" placeholder="Create Password">
+        <button type="submit">Create Account</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Cyber Resilience | Modern Cybersecurity Awareness Platform |owned by Mustafa Adil </p>
+  </footer>
+
+</body>
+</html>
